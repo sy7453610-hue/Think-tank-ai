@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THINKTANK AI - Sign up</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    .mentor-fields {
+      display: none;
+      margin-top: 4px;
+      padding: 14px;
+      background: rgba(167,139,250,.06);
+      border: 1px solid rgba(167,139,250,.18);
+      border-radius: 14px;
+    }
+    .mentor-fields.visible { display: block; }
+    .mentor-fields .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: rgba(167,139,250,.85);
+      margin: 0 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container auth-wrap">
+    <div id="signup" class="auth-card">
+      <div class="topbar">
+        <div class="title">
+          <h1>Create your account</h1>
+          <p class="subtitle">Start tracking tasks, streaks, and study progress.</p>
+        </div>
+        <button id="goLoginBtn" class="secondary auto" type="button">Back to sign in</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Sign up</div>
+            <div class="card-muted">Create your ThinkTank AI account to get started.</div>
+          </div>
+        </div>
+
+        <label for="signupRole">Account type</label>
+        <select id="signupRole" name="signupRole">
+          <option value="student" selected>Student</option>
+          <option value="mentor">Mentor</option>
+        </select>
+
+        <label for="signupEmail">Email</label>
+        <input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+
+        <label for="signupPassword">Password</label>
+        <input id="signupPassword" type="password" placeholder="At least 4 characters" autocomplete="new-password" />
+
+        <label for="signupConfirm">Confirm password</label>
+        <input id="signupConfirm" type="password" placeholder="Re-enter password" autocomplete="new-password" />
+
+        <!-- Mentor-specific fields (shown when role = mentor) -->
+        <div id="mentorFields" class="mentor-fields">
+          <div class="section-label">👩‍🏫 Professional Details</div>
+
+          <label for="signupFullName">Full name</label>
+          <input id="signupFullName" type="text" placeholder="Dr. Jane Smith" />
+
+          <label for="signupSubject">Primary subject</label>
+          <select id="signupSubject">
+            <option value="Math">Math</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+            <option value="Computer">Computer Science</option>
+            <option value="English">English</option>
+          </select>
+
+          <label for="signupQualification">Highest qualification</label>
+          <input id="signupQualification" type="text" placeholder="e.g., M.Sc. Physics, B.Ed." />
+
+          <label for="signupWorkplace">Current workplace / institution</label>
+          <input id="signupWorkplace" type="text" placeholder="e.g., Delhi Public School, IIT Delhi" />
+
+          <label for="signupExperience">Years of teaching experience</label>
+          <input id="signupExperience" type="number" placeholder="e.g., 5" min="0" max="50" />
+
+          <label for="signupSpecialties">Specialties (comma-separated)</label>
+          <input id="signupSpecialties" type="text" placeholder="e.g., Algebra, Calculus, Exam strategies" />
+
+          <label for="signupBio">Short bio / about yourself</label>
+          <textarea id="signupBio" rows="3" placeholder="Tell students what makes your teaching unique..."></textarea>
+
+          <label for="signupAvailability">Availability</label>
+          <input id="signupAvailability" type="text" placeholder="e.g., Mon–Fri evenings, 30-min sessions" />
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+          <button id="signupBtn" class="grow2" type="button">Create account</button>
+        </div>
+
+        <div id="signupError" class="error" role="alert"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

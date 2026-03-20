@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THINKTANK AI - Ask AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    .ai-hero {
+      text-align: center;
+      padding: 20px 16px 24px;
+      border-bottom: 1px solid rgba(148,163,184,.12);
+      margin-bottom: 14px;
+    }
+    .ai-hero-icon {
+      width: 56px; height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56,189,248,.18), rgba(167,139,250,.18));
+      border: 1px solid rgba(56,189,248,.25);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    .ai-hero h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .ai-hero p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 700px) { .prompt-grid { grid-template-columns: 1fr; } }
+
+    .prompt-card {
+      background: rgba(15,23,42,.28);
+      border: 1px solid rgba(148,163,184,.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color .2s, transform .15s;
+      text-align: left;
+    }
+    .prompt-card:hover { border-color: rgba(56,189,248,.35); transform: translateY(-1px); }
+    .prompt-card .prompt-emoji { font-size: 18px; margin-bottom: 6px; }
+    .prompt-card .prompt-label { font-weight: 700; font-size: 13px; color: rgba(226,247,255,.95); margin-bottom: 2px; }
+    .prompt-card .prompt-desc { font-size: 12px; color: var(--muted); }
+
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 420px;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      background: rgba(15,23,42,.22);
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,.14);
+      padding: 14px;
+    }
+    .chat-input-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .chat-input-bar input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+    .chat-input-bar button {
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .msg { margin: 8px 0; display: flex; }
+    .msg .bubble {
+      max-width: min(80ch, 85%);
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,.15);
+      background: rgba(30,41,59,.45);
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .msg .avatar {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .user { justify-content: flex-end; }
+    .user .bubble { background: rgba(34,197,94,.10); border-color: rgba(34,197,94,.25); }
+    .user .avatar { background: rgba(34,197,94,.14); border: 1px solid rgba(34,197,94,.25); margin-left: 8px; order: 2; }
+    .ai { justify-content: flex-start; }
+    .ai .bubble { border-color: rgba(56,189,248,.25); background: rgba(56,189,248,.06); }
+    .ai .avatar { background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.25); margin-right: 8px; }
+    .meta { font-size: 11px; margin: 0 0 3px; opacity: .8; font-weight: 600; }
+    .user .meta { color: rgba(34,197,94,.85); text-align: right; }
+    .ai .meta { color: rgba(56,189,248,.85); }
+
+    .ai-status {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .ai-status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--good);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>THINKTANK AI</h2>
+        <span class="badge">AI Chat</span>
+      </div>
+      <nav class="side-links">
+        <a class="side-link" href="dashboard.html">Dashboard</a>
+        <a class="side-link active" href="chat.html">Ask AI</a>
+        <a class="side-link" href="mentor.html">Mentors</a>
+      </nav>
+      <div class="side-foot">
+        <span id="userPill" class="pill"></span>
+        <button id="logoutBtn" class="secondary" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <h1>Ask AI</h1>
+          <p class="subtitle">Your intelligent study companion — powered by Gemini</p>
+        </div>
+        <div class="row" style="justify-content:flex-end;">
+          <button id="clearChatBtn" class="danger auto" type="button">Clear chat</button>
+        </div>
+      </div>
+
+      <!-- AI Hero -->
+      <div class="ai-hero" id="aiHero">
+        <div class="ai-hero-icon">🧠</div>
+        <h2>What would you like to learn today?</h2>
+        <p>Ask questions, get explanations, or request practice problems</p>
+      </div>
+
+      <!-- Smart prompts -->
+      <section id="promptSection">
+        <div class="prompt-grid" id="quickPrompts">
+          <div class="prompt-card" data-prompt="Explain Ohm's Law with a solved example.">
+            <div class="prompt-emoji">⚡</div>
+            <div class="prompt-label">Ohm's Law</div>
+            <div class="prompt-desc">Get a clear explanation with worked examples</div>
+          </div>
+          <div class="prompt-card" data-prompt="Make a 15-minute revision plan for my next test.">
+            <div class="prompt-emoji">📋</div>
+            <div class="prompt-label">Revision Plan</div>
+            <div class="prompt-desc">Build a focused study plan in minutes</div>
+          </div>
+          <div class="prompt-card" data-prompt="Give me 5 practice questions with detailed answers on photosynthesis.">
+            <div class="prompt-emoji">🧪</div>
+            <div class="prompt-label">Practice Questions</div>
+            <div class="prompt-desc">Test yourself with AI-generated Q&A</div>
+          </div>
+          <div class="prompt-card" data-prompt="Explain the concept of derivatives in calculus with a real-world example.">
+            <div class="prompt-emoji">📐</div>
+            <div class="prompt-label">Calculus Concepts</div>
+            <div class="prompt-desc">Understand derivatives and integrals step by step</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat area -->
+      <section class="chat-container" style="margin-top: 14px;">
+        <div class="chat-messages" id="chatBox" aria-live="polite" aria-label="Chat messages"></div>
+        <div class="chat-input-bar">
+          <input type="text" id="userInput" placeholder="Ask anything — concepts, problems, revision tips..." />
+          <button type="button" onclick="sendMessage()">Send ↗</button>
+        </div>
+        <div class="ai-status">
+          <div class="ai-status-dot"></div>
+          <span>ThinkTank AI is online and ready</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

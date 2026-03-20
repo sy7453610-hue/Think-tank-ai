@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THINKTANK AI - Mentor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>THINKTANK AI</h2>
+        <span class="badge">Mentors</span>
+      </div>
+      <nav class="side-links">
+        <a class="side-link" href="dashboard.html">Dashboard</a>
+        <a class="side-link" href="chat.html">Ask AI</a>
+        <a class="side-link active" href="mentor.html">Mentors</a>
+      </nav>
+      <div class="side-foot">
+        <span id="userPill" class="pill"></span>
+        <button id="logoutBtn" class="secondary" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <h1>Mentor Connect</h1>
+          <p class="subtitle">Pick a mentor and send a quick request message.</p>
+        </div>
+        <div class="row" style="justify-content:flex-end;">
+          <button class="secondary auto" type="button" onclick="location.href='dashboard.html'">Back</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="row">
+          <div class="grow2">
+            <div class="card-title">Find mentors by subject</div>
+            <div class="card-muted">Filter and connect in one click.</div>
+          </div>
+          <div class="auto" style="min-width: 220px;">
+            <label for="mentorFilter">Subject</label>
+            <select id="mentorFilter">
+              <option value="All">All</option>
+              <option value="Math">Math</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+              <option value="Computer">Computer</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mentor-grid" id="mentorGrid" style="margin-top:12px;"></div>
+
+        <div id="mentorMsg" class="notice" style="margin-top: 14px;">
+          Select a mentor to start a connection request.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="mentorModalBackdrop" role="dialog" aria-modal="true" aria-label="Connect to mentor">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-title" id="mentorModalTitle">Connect</div>
+        <button class="icon-btn" type="button" id="mentorModalCloseBtn">Close</button>
+      </div>
+      <div class="card-muted" id="mentorModalSub"></div>
+
+      <label for="mentorMessage">Message</label>
+      <textarea id="mentorMessage" placeholder="Hi! I need help with..."></textarea>
+
+      <div class="row" style="margin-top:10px;">
+        <button id="sendMentorRequestBtn" class="grow2" type="button">Send request</button>
+        <button id="cancelMentorRequestBtn" class="secondary auto" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="mentorProfileBackdrop" role="dialog" aria-modal="true" aria-label="Mentor profile">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-title" id="mentorProfileTitle">Mentor profile</div>
+        <button class="icon-btn" type="button" id="mentorProfileCloseBtn">Close</button>
+      </div>
+      <div class="card-muted" id="mentorProfileSub"></div>
+
+      <div id="mentorProfileBody" style="margin-top:10px;">
+        <div class="card-title">About</div>
+        <div class="card-muted" id="mentorProfileAbout" style="margin-top:6px; white-space: pre-wrap;"></div>
+
+        <div class="card-title" style="margin-top:14px;">Specialties</div>
+        <div class="chip-row" id="mentorProfileSpecialties" style="margin-top:8px;"></div>
+
+        <div class="card-title" style="margin-top:14px;">Availability</div>
+        <div class="card-muted" id="mentorProfileAvailability" style="margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

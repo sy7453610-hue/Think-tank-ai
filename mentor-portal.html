@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THINKTANK AI - Mentor portal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>THINKTANK AI</h2>
+        <span class="badge">Mentor</span>
+      </div>
+      <nav class="side-links">
+        <a class="side-link active" href="mentor-portal.html">Mentor portal</a>
+        <a class="side-link" href="login.html">Login as a student</a>
+      </nav>
+      <div class="side-foot">
+        <span id="userPill" class="pill"></span>
+        <button id="logoutBtn" class="secondary" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <h1>Mentor portal</h1>
+          <p class="subtitle">View incoming requests and send responses (local test).</p>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Incoming requests</div>
+            <div class="card-muted">Requests appear when a student clicks “Connect”.</div>
+          </div>
+          <div class="auto">
+            <button id="refreshRequestsBtn" class="secondary auto" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div id="mentorRequestsList" class="grid cols-2" style="margin-top:12px;"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+

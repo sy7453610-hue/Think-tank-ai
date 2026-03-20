@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THINKTANK AI - Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>THINKTANK AI</h2>
+        <span class="badge">Student</span>
+      </div>
+      <nav class="side-links">
+        <a class="side-link active" href="dashboard.html">Dashboard</a>
+        <a class="side-link" href="chat.html">Ask AI</a>
+        <a class="side-link" href="mentor.html">Mentors</a>
+      </nav>
+      <div class="side-foot">
+        <span id="userPill" class="pill"></span>
+        <button id="viewStudentProfileBtn" class="secondary" type="button">Student profile</button>
+        <button id="logoutBtn" class="secondary" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <h1>Dashboard</h1>
+          <p class="subtitle">Plan your study, track progress, and get help fast.</p>
+        </div>
+        <div class="row" style="justify-content:flex-end;">
+          <button type="button" class="secondary" onclick="location.href='chat.html'">Ask AI</button>
+          <button type="button" class="secondary" onclick="location.href='mentor.html'">Find mentor</button>
+        </div>
+      </div>
+
+      <section class="grid cols-3" style="margin-bottom:12px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Study streak</div>
+              <div class="card-muted">Keep the momentum</div>
+            </div>
+            <div class="spark" aria-hidden="true"></div>
+          </div>
+          <div class="stat" style="margin-top:10px;">
+            <div>
+              <div class="value"><span id="streakDays">0</span> days</div>
+              <div class="hint">Updated today</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Minutes studied</div>
+              <div class="card-muted">This week</div>
+            </div>
+            <div class="spark" aria-hidden="true" style="border-color: rgba(34,197,94,.22); background: linear-gradient(90deg, rgba(34,197,94,0), rgba(34,197,94,.22)), linear-gradient(180deg, rgba(34,197,94,.10), rgba(34,197,94,.02));"></div>
+          </div>
+          <div class="stat" style="margin-top:10px;">
+            <div>
+              <div class="value"><span id="minutesWeek">0</span></div>
+              <div class="hint">Tap “Log minutes” below</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Task completion</div>
+              <div class="card-muted">Today’s checklist</div>
+            </div>
+            <div class="spark" aria-hidden="true" style="border-color: rgba(250,204,21,.22); background: linear-gradient(90deg, rgba(250,204,21,0), rgba(250,204,21,.22)), linear-gradient(180deg, rgba(250,204,21,.10), rgba(250,204,21,.02));"></div>
+          </div>
+          <div class="stat" style="margin-top:10px;">
+            <div>
+              <div class="value"><span id="tasksDone">0</span>/<span id="tasksTotal">0</span></div>
+              <div class="hint">Mark tasks as done</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid cols-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Today’s plan</div>
+              <div class="card-muted">Small steps → big results</div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px;">
+            <input id="newTaskInput" class="grow2" placeholder="Add a task (e.g., Revise Ohm’s Law examples)" />
+            <button id="addTaskBtn" class="auto" type="button">Add</button>
+          </div>
+
+          <div id="taskList" style="margin-top:10px;"></div>
+
+          <div class="row" style="margin-top:10px;">
+            <input id="minutesInput" class="grow2" type="number" min="0" placeholder="Log study minutes (e.g., 25)" />
+            <button id="logMinutesBtn" class="secondary auto" type="button">Log minutes</button>
+            <button id="clearTasksBtn" class="danger auto" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Quick start</div>
+              <div class="card-muted">Ask the right question faster</div>
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <button class="chip" type="button" onclick="location.href='chat.html#prompt=Explain%20Ohm%E2%80%99s%20Law%20with%20an%20example'">Ohm’s Law example</button>
+            <button class="chip" type="button" onclick="location.href='chat.html#prompt=Summarize%20diodes%20in%205%20lines'">Diode summary</button>
+            <button class="chip" type="button" onclick="location.href='chat.html#prompt=Make%20a%2010-minute%20revision%20plan%20for%20today'">10-min revision plan</button>
+            <button class="chip" type="button" onclick="location.href='mentor.html#focus=Math'">Find a math mentor</button>
+          </div>
+
+
+          <div class="card" style="margin-top:12px;">
+            <div class="card-title">Recent activity</div>
+            <div class="card-muted" id="recentActivity" style="margin-top:6px;">No activity yet.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="studentProfileBackdrop" role="dialog" aria-modal="true" aria-label="Student profile">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-title" id="studentProfileTitle">Student profile</div>
+        <button class="icon-btn" type="button" id="studentProfileCloseBtn">Close</button>
+      </div>
+      <div class="card-muted" id="studentProfileSub"></div>
+
+      <div class="grid cols-2" style="margin-top:12px;">
+        <div class="card">
+          <div class="card-title">Email</div>
+          <div class="card-muted" id="studentProfileEmail" style="margin-top:6px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Focus</div>
+          <div class="card-muted" id="studentProfileFocus" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <div class="grid cols-3" style="margin-top:12px;">
+        <div class="card">
+          <div class="card-title">Streak</div>
+          <div class="card-muted" id="studentProfileStreak" style="margin-top:6px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Minutes (week)</div>
+          <div class="card-muted" id="studentProfileMinutes" style="margin-top:6px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Tasks done</div>
+          <div class="card-muted" id="studentProfileTasks" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</body>
+</html>

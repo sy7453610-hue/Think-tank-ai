@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THINKTANK AI - Sign in</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container auth-wrap">
+    <div id="login" class="auth-card">
+      <div class="topbar">
+        <div class="title">
+          <h1>Welcome back</h1>
+          <p class="subtitle">Sign in to continue to THINKTANK AI.</p>
+        </div>
+        <span class="badge">Secure</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Sign in</div>
+            <div class="card-muted">Use the email you created an account with.</div>
+          </div>
+        </div>
+
+        <label for="loginRole">Login as</label>
+        <select id="loginRole" name="loginRole">
+          <option value="student" selected>Student</option>
+          <option value="mentor">Mentor</option>
+        </select>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+
+        <div class="row" style="margin-top: 8px;">
+          <button id="loginBtn" class="grow2" type="button">Sign in</button>
+        </div>
+
+        <div class="row" style="margin-top: 6px;">
+          <button id="goSignupBtn" class="secondary" type="button">Create account</button>
+        </div>
+
+        <div id="loginError" class="error" role="alert"></div>
+      </div>
+
+      
+    </div>
+  </div>
+</body>
+</html>
